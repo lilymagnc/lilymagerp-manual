@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Lilymag ERP 사용자 매뉴얼</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        },
+                        secondary: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            300: '#86efac',
+                            400: '#4ade80',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap');
+        
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .card-hover:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border-color: #fbcfe8;
+            transform: translateY(-2px);
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            color: #374151;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: #fdf2f8;
+            color: #db2777;
+        }
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 256px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: 50;
+        }
+        
+        .sidebar.open {
+            transform: translateX(0);
+        }
+        
+        .main-content {
+            margin-left: 0;
+            transition: margin-left 0.3s ease;
+        }
+        
+                 @media (min-width: 1024px) {
+             .main-content {
+                 margin-left: 256px;
+             }
+             .sidebar {
+                 transform: translateX(0);
+             }
+         }
+         
+         /* 다크모드 스타일 */
+         .dark {
+             background-color: #1f2937;
+             color: #f9fafb;
+         }
+         
+         .dark .bg-gray-50 {
+             background-color: #111827;
+         }
+         
+         .dark .bg-white {
+             background-color: #1f2937;
+             border-color: #374151;
+         }
+         
+         .dark .text-gray-900 {
+             color: #f9fafb;
+         }
+         
+         .dark .text-gray-700 {
+             color: #d1d5db;
+         }
+         
+         .dark .text-gray-600 {
+             color: #9ca3af;
+         }
+         
+         .dark .text-gray-500 {
+             color: #6b7280;
+         }
+         
+         .dark .border-gray-200 {
+             border-color: #374151;
+         }
+         
+         .dark .card {
+             background-color: #1f2937;
+             border-color: #374151;
+         }
+         
+         .dark .nav-link:hover {
+             background-color: #374151;
+             color: #ec4899;
+         }
+         
+         .dark .sidebar {
+             background-color: #1f2937;
+             border-color: #374151;
+         }
+         
+         .dark .header {
+             background-color: #1f2937;
+             border-color: #374151;
+         }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 사이드바 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                    <span class="text-white font-bold text-sm">🌸</span>
+                </div>
+                <div>
+                    <h2 class="text-lg font-semibold text-gray-900">목차</h2>
+                    <p class="text-xs text-gray-500">빠른 네비게이션</p>
+                </div>
+            </div>
+            <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100" onclick="toggleSidebar()">
+                <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        
+                 <nav class="flex-1 overflow-y-auto p-4 space-y-1">
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('시작하기')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                 </svg>
+                 시작하기
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('사용자-역할별-접근-권한')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                 </svg>
+                 사용자 역할별 접근 권한
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('공통-기능-모든-사용자')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                 </svg>
+                 공통 기능 (모든 사용자)
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('본사-관리자-전용-기능')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                 </svg>
+                 본사 관리자 전용 기능
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('지점-사용자-전용-기능')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                 </svg>
+                 지점 사용자 전용 기능
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('문제-해결')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                 </svg>
+                 문제 해결
+             </div>
+             <div class="nav-link font-medium cursor-pointer" onclick="scrollToSection('스크린샷-가이드')">
+                 <svg class="w-5 h-5 mr-3 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                 </svg>
+                 스크린샷 가이드
+             </div>
+         </nav>
+        
+        <div class="p-4 border-t border-gray-200">
+            <div class="text-center">
+                                 <p class="text-xs text-gray-500">Lilymag ERP v1.0</p>
+                 <p class="text-xs text-gray-400 mt-1">© 2024 Lilymag</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 메인 콘텐츠 -->
+    <div class="main-content">
+        <!-- 헤더 -->
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-30">
+            <div class="flex items-center justify-between px-4 lg:px-8 py-4">
+                <div class="flex items-center space-x-4">
+                    <button class="lg:hidden p-2 rounded-lg hover:bg-gray-100" onclick="toggleSidebar()">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                    
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 gradient-bg rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">🌸</span>
+                        </div>
+                                                 <div>
+                             <h1 class="text-lg font-semibold text-gray-900">Lilymag ERP</h1>
+                             <p class="text-xs text-gray-500">사용자 매뉴얼</p>
+                         </div>
+                    </div>
+                </div>
+                
+                                 <div class="flex items-center space-x-2">
+                     <button onclick="toggleFullscreen()" class="p-2 rounded-lg hover:bg-gray-100" title="전체화면">
+                         <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-5 5v-5z"></path>
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19h6v-6H4v6z"></path>
+                         </svg>
+                     </button>
+                     
+                     <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-gray-100" title="다크모드">
+                         <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                         </svg>
+                     </button>
+                 </div>
+            </div>
+        </header>
+
+        <!-- 메인 콘텐츠 -->
+        <main class="p-4 lg:p-8">
+            <!-- 히어로 섹션 -->
+            <section class="gradient-bg text-white py-16 lg:py-24 mb-8 rounded-2xl shadow-lg">
+                <div class="max-w-4xl mx-auto px-4 lg:px-8 text-center">
+                    <div class="w-20 h-20 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    
+                                         <h1 class="text-4xl lg:text-6xl font-bold mb-6">
+                         🌸 Lilymag ERP
+                     </h1>
+                    <p class="text-xl lg:text-2xl mb-8 text-pink-100">
+                        사용자 매뉴얼
+                    </p>
+                    
+                                     <p class="text-lg text-pink-200 max-w-2xl mx-auto leading-relaxed">
+                     플라워샵 주문관리 및 가맹점 관리를 위한 ERP 시스템의 
+                     완벽한 사용 가이드를 제공합니다.
+                 </p>
+
+                                         <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                         <button onclick="downloadPDF()" class="bg-white text-pink-600 px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-pink-50 transition-colors duration-200">
+                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                             </svg>
+                             PDF 다운로드
+                         </button>
+                         
+                         <button onclick="shareManual()" class="bg-pink-400 text-white px-6 py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:bg-pink-300 transition-colors duration-200">
+                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                             </svg>
+                             공유하기
+                         </button>
+                     </div>
+                </div>
+            </section>
+
+            <!-- 빠른 링크 카드들 -->
+            <section class="mb-12">
+                <h2 class="text-2xl font-semibold text-gray-900 mb-6">
+                    빠른 시작
+                </h2>
+                
+                                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                     <div class="card card-hover cursor-pointer p-6" onclick="scrollToSection('시작하기')">
+                         <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center text-white mb-4">
+                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                             </svg>
+                         </div>
+                         <h3 class="text-lg font-semibold text-gray-900 mb-2">시작하기</h3>
+                         <p class="text-gray-600 text-sm">릴리맥 ERP 기본 사용법</p>
+                     </div>
+                     
+                     <div class="card card-hover cursor-pointer p-6" onclick="scrollToSection('사용자-역할별-접근-권한')">
+                         <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-lg flex items-center justify-center text-white mb-4">
+                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                             </svg>
+                         </div>
+                         <h3 class="text-lg font-semibold text-gray-900 mb-2">사용자 역할</h3>
+                         <p class="text-gray-600 text-sm">역할별 접근 권한 안내</p>
+                     </div>
+                     
+                     <div class="card card-hover cursor-pointer p-6" onclick="scrollToSection('공통-기능-모든-사용자')">
+                         <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center text-white mb-4">
+                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                             </svg>
+                         </div>
+                         <h3 class="text-lg font-semibold text-gray-900 mb-2">공통 기능</h3>
+                         <p class="text-gray-600 text-sm">모든 사용자 공통 기능</p>
+                     </div>
+                     
+                     <div class="card card-hover cursor-pointer p-6" onclick="scrollToSection('문제-해결')">
+                         <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center text-white mb-4">
+                             <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                             </svg>
+                         </div>
+                         <h3 class="text-lg font-semibold text-gray-900 mb-2">문제 해결</h3>
+                         <p class="text-gray-600 text-sm">자주 발생하는 문제들</p>
+                     </div>
+                 </div>
+            </section>
+
+            <!-- 매뉴얼 콘텐츠 -->
+            <section class="card p-8 lg:p-12">
+                <div class="prose prose-lg max-w-none">
+                                         <h1 class="text-4xl font-bold text-gray-900 mb-8 pb-4 border-b-2 border-pink-200">
+                         🌸 Lilymag ERP 사용자 매뉴얼
+                     </h1>
+                    
+                    <h2 class="text-3xl font-semibold text-gray-800 mt-12 mb-6 pb-2 border-b border-gray-200">
+                        📖 목차
+                    </h2>
+                    
+                    <ol class="list-decimal list-inside space-y-2 mb-6 text-gray-700">
+                        <li><a href="#시작하기" class="text-pink-600 hover:text-pink-700 underline">시작하기</a></li>
+                        <li><a href="#사용자-역할별-접근-권한" class="text-pink-600 hover:text-pink-700 underline">사용자 역할별 접근 권한</a></li>
+                        <li><a href="#공통-기능-모든-사용자" class="text-pink-600 hover:text-pink-700 underline">공통 기능 (모든 사용자)</a></li>
+                        <li><a href="#본사-관리자-전용-기능" class="text-pink-600 hover:text-pink-700 underline">본사 관리자 전용 기능</a></li>
+                        <li><a href="#지점-사용자-전용-기능" class="text-pink-600 hover:text-pink-700 underline">지점 사용자 전용 기능</a></li>
+                        <li><a href="#문제-해결" class="text-pink-600 hover:text-pink-700 underline">문제 해결</a></li>
+                        <li><a href="#스크린샷-가이드" class="text-pink-600 hover:text-pink-700 underline">스크린샷 가이드</a></li>
+                    </ol>
+                    
+                    <hr class="my-8 border-gray-200">
+                    
+                    <h2 id="시작하기" class="text-3xl font-semibold text-gray-800 mt-12 mb-6 pb-2 border-b border-gray-200">
+                        🚀 시작하기
+                    </h2>
+                    
+                    <h3 class="text-2xl font-medium text-gray-700 mt-8 mb-4">
+                        릴리맥 ERP란?
+                    </h3>
+                    
+                                         <p class="text-gray-700 leading-relaxed mb-4">
+                         Lilymag ERP는 플라워샵 주문관리 및 가맹점 관리를 위한 ERP 시스템입니다.
+                     </p>
+                    
+                    <div class="bg-pink-50 border-l-4 border-pink-500 pl-6 py-4 my-6 rounded-r-lg">
+                        <p class="text-gray-700 italic">
+                            <strong>주요 기능:</strong>
+                        </p>
+                        <ul class="list-disc list-inside space-y-2 mt-2 text-gray-700">
+                            <li>📋 주문 접수 및 관리</li>
+                            <li>👥 고객 정보 관리</li>
+                            <li>📦 자재 재고 관리</li>
+                            <li>🚚 배송/픽업 관리</li>
+                            <li>💰 매출 분석 및 리포트</li>
+                            <li>🏢 지점별 업무 관리</li>
+                            <li>📊 예산 및 비용 관리</li>
+                        </ul>
+                    </div>
+                    
+                    <h3 class="text-2xl font-medium text-gray-700 mt-8 mb-4">
+                        접속 방법
+                    </h3>
+                    
+                    <ol class="list-decimal list-inside space-y-2 mb-6 text-gray-700">
+                        <li>웹 브라우저에서 시스템 URL 접속</li>
+                        <li>이메일과 비밀번호로 로그인</li>
+                        <li>사용자 역할에 따라 해당 메뉴로 자동 이동</li>
+                    </ol>
+                    
+                    <div class="bg-gray-100 rounded-lg p-4 my-6">
+                        <p class="text-sm text-gray-600 font-mono">
+                            💡 <strong>팁:</strong> 이 미리보기는 정적 HTML 버전입니다. 
+                            실제 Next.js 프로젝트를 실행하려면 Node.js 환경에서 <code class="bg-gray-200 px-2 py-1 rounded">npm run dev</code> 명령어를 실행하세요.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+         <script>
+         // 사이드바 토글
+         function toggleSidebar() {
+             const sidebar = document.getElementById('sidebar');
+             sidebar.classList.toggle('open');
+         }
+         
+         // 섹션으로 스크롤 이동
+         function scrollToSection(sectionId) {
+             const element = document.getElementById(sectionId);
+             if (element) {
+                 element.scrollIntoView({ 
+                     behavior: 'smooth',
+                     block: 'start'
+                 });
+                 
+                 // 모바일에서 사이드바 닫기
+                 if (window.innerWidth < 1024) {
+                     document.getElementById('sidebar').classList.remove('open');
+                 }
+             } else {
+                 // 섹션이 없으면 해당 섹션을 생성하고 스크롤
+                 createSection(sectionId);
+             }
+         }
+         
+         // 섹션 생성 (임시)
+         function createSection(sectionId) {
+             const main = document.querySelector('main');
+             const section = document.createElement('section');
+             section.id = sectionId;
+             section.className = 'card p-8 lg:p-12 mt-8';
+             
+             const titles = {
+                 '사용자-역할별-접근-권한': '👥 사용자 역할별 접근 권한',
+                 '공통-기능-모든-사용자': '⚙️ 공통 기능 (모든 사용자)',
+                 '본사-관리자-전용-기능': '🏢 본사 관리자 전용 기능',
+                 '지점-사용자-전용-기능': '🏪 지점 사용자 전용 기능',
+                 '문제-해결': '🔧 문제 해결',
+                 '스크린샷-가이드': '📸 스크린샷 가이드'
+             };
+             
+             const title = titles[sectionId] || sectionId;
+             
+             section.innerHTML = `
+                 <h2 class="text-3xl font-semibold text-gray-800 mb-6 pb-2 border-b border-gray-200">
+                     ${title}
+                 </h2>
+                 <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-lg">
+                     <p class="text-yellow-800">
+                         <strong>준비 중:</strong> 이 섹션의 내용은 현재 준비 중입니다. 
+                         실제 매뉴얼에서는 상세한 내용이 포함됩니다.
+                     </p>
+                 </div>
+             `;
+             
+             main.appendChild(section);
+             
+             // 새로 생성된 섹션으로 스크롤
+             setTimeout(() => {
+                 section.scrollIntoView({ 
+                     behavior: 'smooth',
+                     block: 'start'
+                 });
+             }, 100);
+         }
+         
+         // PDF 다운로드 (시뮬레이션)
+         function downloadPDF() {
+             const button = event.target.closest('button');
+             const originalText = button.innerHTML;
+             
+             button.innerHTML = `
+                 <svg class="w-5 h-5 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                 </svg>
+                 다운로드 중...
+             `;
+             
+             setTimeout(() => {
+                 button.innerHTML = originalText;
+                 showNotification('PDF 다운로드가 시작되었습니다!', 'success');
+             }, 2000);
+         }
+         
+         // 매뉴얼 공유
+         function shareManual() {
+             if (navigator.share) {
+                 navigator.share({
+                     title: '🌸 Lilymag ERP 사용자 매뉴얼',
+                     text: '플라워샵 주문관리 및 가맹점 관리를 위한 ERP 시스템의 완벽한 사용 가이드',
+                     url: window.location.href
+                 });
+             } else {
+                 // 클립보드에 복사
+                 navigator.clipboard.writeText(window.location.href).then(() => {
+                     showNotification('링크가 클립보드에 복사되었습니다!', 'success');
+                 });
+             }
+         }
+         
+         // 전체화면 토글
+         function toggleFullscreen() {
+             if (!document.fullscreenElement) {
+                 document.documentElement.requestFullscreen();
+             } else {
+                 document.exitFullscreen();
+             }
+         }
+         
+         // 다크모드 토글
+         function toggleDarkMode() {
+             document.body.classList.toggle('dark');
+             const isDark = document.body.classList.contains('dark');
+             localStorage.setItem('darkMode', isDark);
+             
+             showNotification(
+                 isDark ? '다크모드가 활성화되었습니다.' : '라이트모드가 활성화되었습니다.',
+                 'info'
+             );
+         }
+         
+         // 알림 표시
+         function showNotification(message, type = 'info') {
+             const notification = document.createElement('div');
+             notification.className = `fixed top-4 right-4 z-50 p-4 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full`;
+             
+             const colors = {
+                 success: 'bg-green-500 text-white',
+                 error: 'bg-red-500 text-white',
+                 info: 'bg-blue-500 text-white',
+                 warning: 'bg-yellow-500 text-white'
+             };
+             
+             notification.className += ` ${colors[type]}`;
+             notification.innerHTML = `
+                 <div class="flex items-center space-x-2">
+                     <span>${message}</span>
+                     <button onclick="this.parentElement.parentElement.remove()" class="ml-2 hover:opacity-75">
+                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                         </svg>
+                     </button>
+                 </div>
+             `;
+             
+             document.body.appendChild(notification);
+             
+             // 애니메이션
+             setTimeout(() => {
+                 notification.classList.remove('translate-x-full');
+             }, 100);
+             
+             // 자동 제거
+             setTimeout(() => {
+                 notification.classList.add('translate-x-full');
+                 setTimeout(() => {
+                     notification.remove();
+                 }, 300);
+             }, 3000);
+         }
+         
+         // 모바일에서 사이드바 외부 클릭 시 닫기
+         document.addEventListener('click', function(event) {
+             const sidebar = document.getElementById('sidebar');
+             const menuButton = document.querySelector('button[onclick="toggleSidebar()"]');
+             
+             if (window.innerWidth < 1024 && 
+                 !sidebar.contains(event.target) && 
+                 !menuButton.contains(event.target)) {
+                 sidebar.classList.remove('open');
+             }
+         });
+         
+         // 스크롤 시 헤더 그림자 추가
+         window.addEventListener('scroll', function() {
+             const header = document.querySelector('header');
+             if (window.scrollY > 0) {
+                 header.classList.add('shadow-sm');
+             } else {
+                 header.classList.remove('shadow-sm');
+             }
+         });
+         
+         // 페이지 로드 시 다크모드 복원
+         document.addEventListener('DOMContentLoaded', function() {
+             const darkMode = localStorage.getItem('darkMode') === 'true';
+             if (darkMode) {
+                 document.body.classList.add('dark');
+             }
+         });
+         
+         // 키보드 단축키
+         document.addEventListener('keydown', function(event) {
+             // Ctrl/Cmd + K: 사이드바 토글
+             if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+                 event.preventDefault();
+                 toggleSidebar();
+             }
+             
+             // ESC: 사이드바 닫기
+             if (event.key === 'Escape') {
+                 document.getElementById('sidebar').classList.remove('open');
+             }
+         });
+     </script>
+</body>
+</html>
